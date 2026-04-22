@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MFPN TTE Directory (A-Z)</title>
+<style>
+  :root {
+    --primary: #0f172a;
+    --accent: #25D366;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text-main: #1e293b;
+    --text-sub: #475569;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background-color: var(--bg); color: var(--text-main); }
+
+  /* Header & Search */
+  .hdr {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: white; padding: 18px 15px;
+    position: sticky; top: 0; z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .hdr h1 { font-size: 18px; font-weight: 800; text-align: center; margin-bottom: 12px; letter-spacing: 1px; }
+  
+  #search {
+    width: 100%; padding: 14px 18px; border: none; border-radius: 12px;
+    font-size: 16px; outline: none; background: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  #count { font-size: 11px; color: #94a3b8; margin-top: 8px; text-align: center; font-weight: 600; }
+
+  /* Container */
+  #container { padding: 12px; display: grid; gap: 12px; max-width: 600px; margin: 0 auto; }
+  
+  /* Enhanced Card Design */
+  .card {
+    background: var(--card); border-radius: 16px; padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+  }
+
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; border-bottom: 2px solid #f8fafc; padding-bottom: 10px; }
+  .staff-name { font-size: 17px; font-weight: 800; color: var(--primary); display: block; margin-bottom: 4px; }
+  
+  /* TTE ID - Now Larger and Clear */
+  .staff-id { font-size: 14px; color: #1d4ed8; font-family: 'Courier New', monospace; font-weight: 800; background: #eff6ff; padding: 2px 6px; border-radius: 4px; }
+  
+  /* Extra Bold Unit Badges */
+  .unit-badge {
+    font-size: 13px; font-weight: 900; padding: 6px 12px; border-radius: 8px;
+    text-transform: uppercase; letter-spacing: 1px;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1);
+  }
+  .unit-SL { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+  .unit-S1 { background: #fef9c3; color: #854d0e; border: 1px solid #fef08a; }
+  .unit-S2 { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+  .unit-ICP { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+
+  /* HRMS/PF Visibility */
+  .details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0; }
+  .detail-item { background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid #f1f5f9; }
+  .label { color: #64748b; display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; }
+  .val { font-size: 15px; font-weight: 800; color: #000; letter-spacing: 0.5px; }
+  .no-data { color: #cbd5e0; font-style: italic; font-weight: 400; font-size: 13px; }
+
+  /* Action Buttons */
+  .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center;
+    padding: 12px 4px; border-radius: 10px; text-decoration: none;
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    transition: 0.2s;
+  }
+  .btn-wa { background-color: #25D366; color: white; box-shadow: 0 4px 0 #16a34a; }
+  .btn-call { background-color: #3b82f6; color: white; box-shadow: 0 4px 0 #1d4ed8; }
+  .btn-copy { background-color: #64748b; color: white; cursor: pointer; border: none; box-shadow: 0 4px 0 #475569; }
+  
+  .btn:active { transform: translateY(2px); box-shadow: none; }
+  .btn.disabled { opacity: 0.2; pointer-events: none; }
+  .hidden { display: none !important; }
+
+  #toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #1e293b; color: white; padding: 12px 24px; border-radius: 30px;
+    font-size: 13px; font-weight: 600; display: none; z-index: 2000; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>MFPN TTE DIRECTORY</h1>
+  <input type="search" id="search" placeholder="Search by Name, ID or Mobile..." oninput="filterCards()">
+  <div id="count">Sorting Directory...</div>
+</div>
+
+<div id="container"></div>
+<div id="toast">Details Copied!</div>
+
+<script>
+// Data points based on your provided list
+const rawData = [
+  {wa:"9430903550", id:"ABHISHEK1", call:"9430903550", name:"ABHISHEK KUMAR 1", unit:"SL", hrms:"SMOIUF", pf:"27205590115"},
+  {wa:"9430678655", id:"ABHISHEK2", call:"9262295689", name:"ABHISHEK KUMAR 2", unit:"SL", hrms:"AISBHH", pf:"27208390850"},
+  {wa:"9204962017", id:"AKSHAHIBJU", call:"9262295661", name:"ABINASH KUMAR SHAHI", unit:"SL", hrms:"KCUXZA", pf:"27208389573"},
+  {wa:"9430515462", id:"AKSINGH2", call:"9262295546", name:"ASHOK KUMAR SINGH", unit:"SL", hrms:"SMPYWE", pf:"27208385324"},
+  {wa:"9262295531", id:"AMITSINGHSEE", call:"9262295531", name:"AMIT KUMAR SINGH", unit:"SL", hrms:"WSWQFD", pf:"27208390034"},
+  {wa:"9262295619", id:"MFPAKCHAUPAL", call:"9262295619", name:"AMOD KUMAR CHAUPAL", unit:"SL", hrms:"NMCMCS", pf:"27223007150"},
+  {wa:"9097161461", id:"MFPAMODPANDI", call:"9097161461", name:"AMOD PANDIT", unit:"S2", hrms:"BLJGNF", pf:"27229805720"},
+  {wa:"9262295586", id:"MFPVINAYKUMA", call:"9262295586", name:"BINAY KUMAR", unit:"SL", hrms:"CXRWLR", pf:"27223000928"},
+  {wa:"6202063668", id:"CKKARMAKAR", call:"6202063668", name:"CHANDAN KR KARMAKAR", unit:"SL", hrms:"QSEBGS", pf:"27208390940"},
+  {wa:"7654821858", id:"DEEPAK SHARMA", call:"", name:"DEEPAK SHARMA", unit:"", hrms:"", pf:""},
+  {wa:"8409744918", id:"MFPGKRAJAK", call:"9262295630", name:"GOPAL KUMAR RAJAK", unit:"S2", hrms:"RGMFBC", pf:"27223007157"},
+  {wa:"7352609620", id:"MFPKAMLESHKR", call:"7352609620", name:"KAMLESH KUMAR", unit:"S2", hrms:"ABAPIX", pf:"27229805718"},
+  {wa:"8092713680", id:"KESHAWLAL", call:"9262295612", name:"KESHAW LAL KUMAR", unit:"SL", hrms:"DUJSQE", pf:"50212134790"},
+  {wa:"9262295628", id:"MFPAGOPAL", call:"9262295628", name:"ANAND GOPAL", unit:"SL", hrms:"CRRGZG", pf:"27314406226"},
+  {wa:"9507446610", id:"MKCHOUDHRY", call:"9507446610", name:"MUKESH KR CHAUDHARY", unit:"SL", hrms:"BXYYOL", pf:"27223004199"},
+  {wa:"9473454430", id:"MFPMUKESH", call:"7717781762", name:"MUKESH KUMAR 1", unit:"ICP", hrms:"HAZJRN", pf:"27208388593"},
+  {wa:"9430413161", id:"NIKHIL1982", call:"9430413161", name:"NIKHIL RANJAN", unit:"SL", hrms:"XTMKGI", pf:"27621000066"},
+  {wa:"9262295607", id:"MFPABHISHEK3", call:"9262295607", name:"ABHISHEK KUMAR 3", unit:"SL", hrms:"NAZTUQ", pf:"27223003205"},
+  {wa:"9262295726", id:"MFPPKUMAR", call:"9262295726", name:"PURUSHOTTAM KUMAR", unit:"SL", hrms:"FJDLEP", pf:"27223000902"},
+  {wa:"7091055862", id:"TTERAJNIKANT", call:"7992463431", name:"RAJANI KANT KUMAR", unit:"SL", hrms:"MHKHYN", pf:"27229803648"},
+  {wa:"8210906089", id:"MFPRKSAHANI", call:"8210906089", name:"RANJEET KUMAR SAHANI", unit:"SL", hrms:"GIWJSB", pf:"39515AE0532"},
+  {wa:"7979729760", id:"RAUSHANBJU", call:"7979729760", name:"RAUSHAN KUMAR", unit:"SL", hrms:"ZTZBRK", pf:"50714405241"},
+  {wa:"9481422060", id:"RAVIRANJANN", call:"9481422060", name:"RAVI RANJAN", unit:"SL", hrms:"GGFZNO", pf:"15661502352"},
+  {wa:"9262295623", id:"RSKUMAR", call:"9262295623", name:"RAVI SHANKAR KUMAR", unit:"SL", hrms:"NTEONQ", pf:"27208389068"},
+  {wa:"9113449964", id:"SARVIND", call:"9113449964", name:"SARVIND KUMAR", unit:"SL", hrms:"EZUKAQ", pf:"27223003876"},
+  {wa:"9431209726", id:"MFPSEKHAR", call:"9262295666", name:"PRABHAT KUMAR SHEKHAR", unit:"SL", hrms:"MPZGZF", pf:"27208387394"},
+  {wa:"9430013105", id:"MFPSHIVJEE", call:"9262295667", name:"SHIVJI KUMAR", unit:"SL", hrms:"UZTOCB", pf:"27208387849"},
+  {wa:"9431692770", id:"MFPSUNIL", call:"9262295678", name:"SUNIL KUMAR", unit:"SL", hrms:"QFJBIA", pf:"27208390782"},
+  {wa:"7482984838", id:"ADITYAKUMAR5", call:"7482984838", name:"ADITYA KUMAR", unit:"S1", hrms:"PMHKXB", pf:"45229802246"},
+  {wa:"8757338210", id:"ASHFAKALI", call:"8757338210", name:"ASHFAK ALI", unit:"ICP", hrms:"QGFPFZ", pf:"27229803663"},
+  {wa:"9262295825", id:"DEEPAKKR", call:"9525426390", name:"DEEPAK KUMAR", unit:"S1", hrms:"NGWZBB", pf:"27229803649"},
+  {wa:"7352719588", id:"NAVEENRAID", call:"7352719588", name:"NAVEEN KUMAR SHAH", unit:"S1", hrms:"FRFGIW", pf:"502NPS06582"},
+  {wa:"9123134426", id:"RAJEEVKRBJU", call:"", name:"RAJIV KUMAR", unit:"STATIC", hrms:"", pf:""},
+  {wa:"7075716525", id:"RAJEEV123", call:"7075716525", name:"RAJEEV KUMAR 2", unit:"ICP", hrms:"RQHJWU", pf:"245II140904"},
+  {wa:"9955509694", id:"VIJAYB", call:"9955509694", name:"VIJAY BAITHA", unit:"S1", hrms:"RMUCWD", pf:"27223004093"},
+  {wa:"6202675450", id:"BINOD", call:"8651686363", name:"BINOD KUMAR PASWAN", unit:"ICP", hrms:"ONQYCN", pf:"27223007470"},
+  {wa:"9430015703", id:"MUKESHKREXSM", call:"", name:"MUKESH KUMAR", unit:"STATIC", hrms:"", pf:""},
+  {wa:"9430802225", id:"MFPYMAHTO", call:"9262295675", name:"YOGENDARA MAHTO", unit:"SL", hrms:"TMOIYB", pf:"27203657530"},
+  {wa:"8428375841", id:"DHEERAJMFPN", call:"6380887700", name:"DHEERAJ KUMAR", unit:"SL", hrms:"GUMCBU", pf:"15214MS1038"},
+  {wa:"8271067528", id:"RAJUMFPN", call:"8271067528", name:"RAJU KUMAR", unit:"SL", hrms:"WXNZGT", pf:"27621000201"},
+  {wa:"9365081263", id:"AJITMFPN", call:"9365081263", name:"AJIT KUMAR THAKUR", unit:"SL", hrms:"SQAUYO", pf:"12529800648"},
+  {wa:"7323899443", id:"AKMFPN", call:"7323899443", name:"AKHILESH KUMAR", unit:"SL", hrms:"OWXNLW", pf:"27315400220"},
+  {wa:"7903816792", id:"AMITSINHA01", call:"7903816792", name:"AMIT KUMAR SINHA", unit:"SL", hrms:"YCIGJR", pf:"27621000069"},
+  {wa:"7992311251", id:"ANILBARNWAL", call:"7992311251", name:"ANIL KUMAR BARNWAL", unit:"SL", hrms:"CZXUXU", pf:"27621001379"},
+  {wa:"9784822570", id:"DPNIRALA", call:"9784822570", name:"DURGA PRASAD NIRALA", unit:"SL", hrms:"KZSGBA", pf:"533NPS03977"},
+  {wa:"9852231359", id:"DEEPAK1234", call:"9852231359", name:"DEEPAK KUMAR", unit:"SL", hrms:"NSKZNF", pf:"27621004833"},
+  {wa:"8252110272", id:"JIKESHMFPN", call:"8252110272", name:"JIKESH KUMAR SINGH", unit:"SL", hrms:"ZBFUQM", pf:"27621004813"},
+  {wa:"9199418938", id:"PRAVEENNKE", call:"9199418938", name:"PRAVEEN KUMAR", unit:"S2", hrms:"GMKTIS", pf:"27621000064"},
+  {wa:"8051620103", id:"MANOJKUMAR76", call:"8051620103", name:"MANOJ KUMAR", unit:"SL", hrms:"NZTLPL", pf:"27613798467"},
+  {wa:"8987054895", id:"MFPGUDDU1", call:"8987054895", name:"GUDDU KUMAR", unit:"S1", hrms:"ANEFMF", pf:"27229806071"},
+  {wa:"8331047253", id:"MRITYUNJAY12", call:"8331047253", name:"MRITYUNJAY KUMAR SINGH", unit:"SL", hrms:"XTZPRG", pf:"27629805689"},
+  {wa:"7905665264", id:"MUKESHMFPN", call:"7209480740", name:"MUKESH KUMAR", unit:"SL", hrms:"OPPQXY", pf:"15229804273"},
+  {wa:"8757451700", id:"NAVEENKUMAR", call:"9473117976", name:"NAVEEN KUMAR", unit:"SL", hrms:"AWZKMD", pf:"27621001524"},
+  {wa:"9771918444", id:"NIRAJ1980", call:"9470857200", name:"NIRAJ KUMAR", unit:"SL", hrms:"HCHPAB", pf:"27621000012"},
+  {wa:"8709500795", id:"OJHAMFPN", call:"8709500795", name:"RANDHEER KUMAR OJHA", unit:"SL", hrms:"HOEYAQ", pf:"TR060610081"},
+  {wa:"9576579912", id:"RAJAN1971", call:"9576579912", name:"RAJAN KUMAR GUPTA", unit:"SL", hrms:"CXJELK", pf:"27605178095"},
+  {wa:"9835288259", id:"RAJESHMFPN", call:"9835288259", name:"RAJESH KUMAR", unit:"SL", hrms:"UCTWBR", pf:"27621000068"},
+  {wa:"9973646352", id:"RKSHARMARXL", call:"9973646352", name:"RAJESH KUMAR SHARMA", unit:"SL", hrms:"XUDBPT", pf:"27605180570"},
+  {wa:"7301201882", id:"RAMANUJ", call:"7301201882", name:"RAMANUJ KUMAR", unit:"SL", hrms:"RLPMPH", pf:"27621005014"},
+  {wa:"9523050256", id:"RATIKANT", call:"9523050256", name:"RATIKANT KUMAR SINGH", unit:"SL", hrms:"QUUSZY", pf:"27621005009"},
+  {wa:"8507524174", id:"ROHITMFPN", call:"8507524174", name:"ROHIT KUMAR RAMAN", unit:"SL", hrms:"CWBKZU", pf:"TR060610025"},
+  {wa:"9431673907", id:"SUDHIRMISHRA", call:"9431673907", name:"SUDHIR KUMAR MISHRA", unit:"S2", hrms:"GQTLXR", pf:"27605179932"},
+  {wa:"7905695527", id:"SWAYM1970", call:"7905695527", name:"SWAYAM PRAKASH RAI", unit:"SL", hrms:"WEHPHT", pf:"27605179944"},
+  {wa:"9801241843", id:"MFPVIBHASH", call:"9801241843", name:"VIBHASH RANJAN", unit:"ICP", hrms:"WXMQSM", pf:"27229806109"},
+  {wa:"7488214789", id:"MKMISHRA", call:"8975105769", name:"MUKESH KUMAR MISHRA", unit:"SL", hrms:"FHTUNJ", pf:"247IK160265"},
+  {wa:"8298234290", id:"VIKASH1997", call:"8298234290", name:"VIKAS KUMAR", unit:"SL", hrms:"AIBOZL", pf:"27529804912"},
+  {wa:"6205375309", id:"HRITHIKMFPN", call:"6205375309", name:"HRITHIK RAJ", unit:"SL", hrms:"XJIEWP", pf:"27629805663"},
+  {wa:"9431674211", id:"BACHCHA1971", call:"9431674211", name:"BACHCHA KUMAR", unit:"SL", hrms:"CINQDD", pf:"27605180880"},
+  {wa:"9631926114", id:"MFPLALBABU", call:"9262295587", name:"LAL BABU YADAV", unit:"SL", hrms:"HSKTUE", pf:"27223003874"},
+  {wa:"7254851927", id:"LAKSHMANMFPN", call:"7254851927", name:"LAKSHMAN KUMAR", unit:"SL", hrms:"IYDWBY", pf:"33229821001"},
+  {wa:"9523553251", id:"DWAR1967", call:"9523553251", name:"DWARIKA SAAH", unit:"SL", hrms:"YKBIQA", pf:"27611007564"},
+  {wa:"9263015946", id:"BINOD", call:"8651686363", name:"BINOD KUMAR PASWAN", unit:"ICP", hrms:"ONQYCN", pf:"27223007470"},
+  {wa:"7970697499", id:"PANKAJ1989", call:"8504832932", name:"PANKAJ RAJAK", unit:"SL", hrms:"RUZXPK", pf:"533NPS03658"},
+  {wa:"9153972592", id:"RAJKUMARMFPN", call:"9771955999", name:"RAJ KUMAR", unit:"S2", hrms:"RZWUTD", pf:"27609525683"},
+  {wa:"9162461611", id:"RAKESHBMKI", call:"9162461611", name:"RAKESH KUMAR", unit:"SL", hrms:"GXRJFX", pf:"27690168409"},
+  {wa:"8340409361", id:"PINTUBMKI", call:"8340409361", name:"PINTU KUMAR", unit:"SL", hrms:"ZKGBEN", pf:"27529802428"},
+  {wa:"6207148894", id:"VIPULMFPN", call:"6207148894", name:"VIPUL KUMAR CHAURASIYA", unit:"SL", hrms:"PKRQUK", pf:"33229820951"},
+  {wa:"9430937619", id:"SSKUMARMFP", call:"9430937619", name:"SHIV SHANKAR KUMAR", unit:"SL", hrms:"UAWNZA", pf:"27605180107"},
+  {wa:"9472018041", id:"NAWRANG11", call:"8840645979", name:"NAWRANG KUMAR", unit:"SL", hrms:"QQAUIM", pf:"27605176578"},
+  {wa:"9472412500", id:"NARESH1979", call:"", name:"N. K. NEERAJ", unit:"STATIC", hrms:"", pf:""},
+  {wa:"9334753179", id:"BHOLAMFPN", call:"9304444157", name:"BHOLA KUMAR SHARMA", unit:"SL", hrms:"EBSAYE", pf:"27621004807"},
+  {wa:"8084074732", id:"LALUPRASAD", call:"8084074732", name:"LALU PRASAD", unit:"SL", hrms:"EKOPTF", pf:"27621004821"},
+  {wa:"9771955999", id:"RAJKUMARMFPN", call:"9771955999", name:"RAJ KUMAR", unit:"S2", hrms:"RZWUTD", pf:"27609525683"},
+  {wa:"9470857200", id:"NIRAJ1980", call:"9470857200", name:"NIRAJ KUMAR", unit:"SL", hrms:"HCHPAB", pf:"27621000012"},
+  {wa:"7992402309", id:"DEEPAK1234", call:"9852231359", name:"DEEPAK KUMAR", unit:"SL", hrms:"NSKZNF", pf:"27621004833"},
+  {wa:"9931800331", id:"MFPJISHAN", call:"9931800331", name:"JISHAN ALI", unit:"S1", hrms:"HXWDNA", pf:"27229806085"},
+  {wa:"9087381192", id:"VINAYKUMAR86", call:"9087381192", name:"VINAY KUMAR (86)", unit:"SL", hrms:"DMZEFI", pf:"164TF150901"},
+  {wa:"8709869728", id:"MFPPANKAJ", call:"8709869728", name:"PANKAJ KUMAR", unit:"ICP", hrms:"UHTTIF", pf:"27229806106"},
+  {wa:"8210280903", id:"JSPMFPN", call:"8210280903", name:"JAISHANKAR PRASAD SINGH", unit:"SL", hrms:"JLOJDO", pf:"27621006133"},
+  {wa:"7903707404", id:"SKPODDAR", call:"9430061998", name:"SANJAY KUMAR PODDAR", unit:"SL", hrms:"TEUCFC", pf:"27605178769"},
+  {wa:"9939672759", id:"SAFIULLAMFPN", call:"9939672759", name:"SAFIULLAH ANSARI", unit:"SL", hrms:"LMWDEW", pf:"27605179877"},
+  {wa:"7903820850", id:"MANISHMFPN", call:"7903820850", name:"MANISH KUMAR SINGH", unit:"SL", hrms:"MEHCPG", pf:"12529800825"}
+];
+
+// 1. Sort Data Alphabetically
+const sortedData = rawData.sort((a, b) => a.name.localeCompare(b.name));
+
+function copyDetails(index) {
+  const s = sortedData[index];
+  const text = `MFPN STAFF:\nName: ${s.name}\nID: ${s.id}\nUnit: ${s.unit}\nHRMS: ${s.hrms || 'N/A'}\nPF: ${s.pf || 'N/A'}\nMobile: ${s.wa || 'N/A'}`;
+  
+  navigator.clipboard.writeText(text).then(() => {
+    const toast = document.getElementById('toast');
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 2000);
+  });
+}
+
+function renderCards(filter = "") {
+  const container = document.getElementById('container');
+  container.innerHTML = "";
+  let visible = 0;
+
+  sortedData.forEach((staff, index) => {
+    const searchStr = `${staff.name} ${staff.id} ${staff.wa} ${staff.unit}`.toLowerCase();
+    if (filter && !searchStr.includes(filter)) return;
+
+    visible++;
+    const card = document.createElement('div');
+    card.className = 'card';
+    
+    card.innerHTML = `
+      <div class="card-header">
+        <div>
+          <span class="staff-name">${staff.name}</span>
+          <span class="staff-id">${staff.id}</span>
+        </div>
+        <span class="unit-badge unit-${staff.unit.trim()}">${staff.unit || "N/A"}</span>
+      </div>
+      <div class="details">
+        <div class="detail-item">
+          <span class="label">HRMS ID</span>
+          <span class="val ${!staff.hrms ? 'no-data' : ''}">${staff.hrms || 'No Update'}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">PF Number</span>
+          <span class="val ${!staff.pf ? 'no-data' : ''}">${staff.pf || 'No Update'}</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a href="${staff.wa ? 'https://wa.me/91' + staff.wa : '#'}" class="btn btn-wa ${!staff.wa ? 'disabled' : ''}">WhatsApp</a>
+        <a href="${staff.call ? 'tel:' + staff.call : '#'}" class="btn btn-call ${!staff.call ? 'disabled' : ''}">Call</a>
+        <button onclick="copyDetails(${index})" class="btn btn-copy">Copy</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  document.getElementById('count').textContent = filter === "" ? `Total Records: ${visible} (A-Z Order)` : `Found: ${visible}`;
+}
+
+function filterCards() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  renderCards(q);
+}
+
+// Initial Run
+renderCards();
+</script>
+</body>
+</html>
